@@ -2,9 +2,9 @@
 
 **When several products compete for the same replenishment budget, where should the next unit go?** This project replays eight two-week purchasing decisions for 1,084 intermittent-selling products from a UK online retailer. It compares stock forecasts first, then gives competing allocation rules the same purchase allowance and lets unsold stock carry forward.
 
-At the historical purchasing cap, both rules bought **98,016 units**. When a shortage cost 19 times as much as a unit held, marginal allocation filled **92,182 units** of recorded sales against **79,406** under proportional allocation. Simulated cost fell **7.55%**. At a 4:1 penalty, that advantage shrank to **0.58%** and reversed under two looser caps. [Inventory results](results/stock-summary.csv) · [Capacity sensitivity](results/capacity-sensitivity.csv)
+Three rules each bought **98,016 units** under an allowance fixed from historical sales. At a 19:1 shortage penalty, changing how the same historical-quantile targets were rationed reduced simulated cost by **7.55%**. A simple alternative went further. Proportionally rationing targets based on the **most recent four weeks** filled **93,143** units of recorded sales, compared with **92,182** for marginal allocation and **79,406** for proportionally rationed historical quantiles. The recent-sales rule had the lowest simulated cost at the primary allowance under both penalties. [Inventory results](results/stock-summary.csv) · [Capacity sensitivity](results/capacity-sensitivity.csv)
 
-![Change in simulated inventory cost against the proportional allocation at six purchasing caps](results/capacity.png)
+![Cost change relative to replenishing from recent sales at six allowances, shown separately for each shortage penalty](results/capacity.png)
 
 ## Choosing a stock target
 
@@ -23,14 +23,16 @@ One entire week in the source has no transactions. Omitting historical two-week 
 
 ## Allocating the purchase allowance
 
-Both capped rules use the same product-level quantiles. Proportional allocation scales each requested top-up by the available allowance. Marginal allocation compares the expected value of one more unit for each product. For a product that would have stock `s`, buying one unit saves the shortage penalty when demand exceeds `s` and costs one unit of holding otherwise. As stock rises, this expected gain falls. A priority queue allocates units in batches up to the next historical demand breakpoint. At each purchase date an exchange check verifies that moving one unit between products cannot improve the empirical one-period objective.
+Two rules share the same historical product quantiles. Proportional allocation scales each requested top-up by the available allowance. Marginal allocation compares the expected value of one more unit for each product. For a product that would have stock `s`, buying one unit saves the shortage penalty when demand exceeds `s` and costs one unit of holding otherwise. As stock rises, this expected gain falls. A priority queue allocates units in batches up to the next historical demand breakpoint. At each purchase date an exchange check verifies that moving one unit between products cannot improve the empirical one-period objective. A third policy applies proportional allocation to twice the mean weekly sales in the latest four weeks. Comparing the two proportional rules isolates the choice of stock target.
 
-The primary allowance of **12,252 units per period** is the cohort's mean two-week sales during the initial 24 weeks, rounded down. Simulated inventory starts at zero, orders arrive immediately, unfilled demand is lost, and surplus carries forward. Both capped policies exhaust the allowance in all eight primary periods. With a sufficiently loose cap they can buy different totals because their earlier purchases leave them with different stock.
+The primary allowance of **12,252 units per period** is the cohort's mean two-week sales during the initial 24 weeks, rounded down. Simulated inventory starts at zero, orders arrive immediately, unfilled demand is lost, and surplus carries forward. All three capped policies exhaust the allowance in all eight primary periods. With a looser cap they can buy different totals because their targets and stock differ.
 
-| Shortage to holding penalty | Proportional cost | Marginal cost | Extra units filled by marginal rule |
+| Shortage to holding penalty | Quantile + proportional | Quantile + marginal | Recent mean + proportional |
 | --- | ---: | ---: | ---: |
-| 4:1 | 846,733 | 841,808 | 400 |
-| 19:1 | 4,097,288 | 3,787,778 | 12,776 |
+| 4:1 simulated cost | 846,733 | 841,808 | **822,660** |
+| 19:1 simulated cost | 4,097,288 | 3,787,778 | **3,754,215** |
+
+How much unmet demand can allocation address? Even with perfect knowledge of demand, the primary allowance leaves at least **190,564 units** unfilled. Recorded sales exceeded the cap in every period, so purchasing exactly the products needed each period attains that floor. The recent-mean rule left **195,437 units** unfilled, or **4,873 above the floor**. At half the primary allowance the marginal rule had the lowest simulated cost at both penalties. [Physical bounds at all six allowances](results/capacity-floor.csv)
 
 Follow one product through the [SKU stock ledger](results/stock-ledger.csv.gz), or inspect the [period totals](results/stock-path.csv). The UCI invoices measure recorded sales. Supplier lead times, stock on hand, and costs are assumptions of the replay. Cost units express the specified trade-off and have no currency denomination.
 
@@ -42,6 +44,6 @@ With Python 3.12 and Make, the full check runs offline using the standard librar
 make verify PYTHON=python3
 ```
 
-This checks the frozen data, recomputes every forecast and inventory result, and independently verifies the 69,376 method-by-target predictions. The allocation tests compare the priority queue against exhaustive integer search on 200 small cases. The [evaluation design](PROTOCOL.md) gives the split and denominators. The [data guide](data/README.md) explains how to reconstruct the weekly panel from the original workbook. To redraw the optional figure, install Matplotlib and run `python tools/plot_capacity.py`.
+This checks the frozen data, recomputes every forecast and inventory result, and independently verifies **69,376 forecast records** and **69,376 SKU-level inventory decisions**. The inventory audit uses exact proportional quotas and globally sorts marginal-value segments to reconstruct orders independently of the heap. The allocation tests also compare the priority queue against exhaustive integer search on 200 small cases. The [evaluation design](PROTOCOL.md) gives the split and denominators. The [data guide](data/README.md) explains how to reconstruct the weekly panel from the original workbook. To redraw the figure, install Matplotlib and run `python tools/plot_capacity.py`.
 
 Code is available under the [MIT License](LICENSE). The weekly data are adapted from Daqing Chen's *Online Retail*, distributed under CC BY 4.0. [Dataset and attribution](data/README.md)

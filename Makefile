@@ -7,3 +7,4 @@ verify:
 	$(PYTHON) -m replenishment.backtest
 	$(PYTHON) -m replenishment.inventory
 	$(PYTHON) -m replenishment.verify
+	$(PYTHON) -m replenishment.stock_audit

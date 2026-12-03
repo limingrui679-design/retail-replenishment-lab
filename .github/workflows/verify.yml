@@ -12,3 +12,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: make verify PYTHON=python
+      - name: Rebuild the weekly panel from the original workbook
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install openpyxl==3.1.5
+          python -m replenishment.prepare --fetch

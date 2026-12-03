@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import urllib.request
 import zipfile
@@ -53,20 +54,39 @@ def sha256(path):
 
 
 def fetch(path):
-    if path.exists():
+    if path.is_file() and sha256(path) == ZIP_SHA256:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         staged = Path(tmp.name)
     try:
-        request = urllib.request.Request(
-            URL, headers={"User-Agent": "RetailReplenishmentLab/1.0"}
-        )
-        with (
-            urllib.request.urlopen(request, timeout=90) as src,
-            staged.open("wb") as dst,
-        ):
-            shutil.copyfileobj(src, dst)
+        if client := shutil.which("curl"):
+            subprocess.run(
+                [
+                    client,
+                    "--fail",
+                    "--silent",
+                    "--show-error",
+                    "--location",
+                    "--retry",
+                    "2",
+                    "--connect-timeout",
+                    "20",
+                    "--output",
+                    str(staged),
+                    URL,
+                ],
+                check=True,
+            )
+        else:
+            request = urllib.request.Request(
+                URL, headers={"User-Agent": "RetailReplenishmentLab/1.0"}
+            )
+            with (
+                urllib.request.urlopen(request, timeout=90) as src,
+                staged.open("wb") as dst,
+            ):
+                shutil.copyfileobj(src, dst)
         if sha256(staged) != ZIP_SHA256:
             raise ValueError("Downloaded archive does not match the pinned UCI SHA-256")
         os.replace(staged, path)

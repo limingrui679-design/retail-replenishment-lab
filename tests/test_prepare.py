@@ -1,10 +1,35 @@
+import hashlib
+import tempfile
 import unittest
 from datetime import date, datetime
+from pathlib import Path
+from unittest.mock import patch
 
-from replenishment.prepare import aggregate, complete_calendar, disposition
+from replenishment.prepare import aggregate, complete_calendar, disposition, fetch
 
 
 class PanelConstructionTests(unittest.TestCase):
+    def test_corrupt_cache_is_replaced_only_after_verified_download(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "remote.zip"
+            dest = Path(folder) / "cache.zip"
+            source.write_bytes(b"good archive")
+            dest.write_bytes(b"partial archive")
+            expected = hashlib.sha256(source.read_bytes()).hexdigest()
+            with (
+                patch("replenishment.prepare.URL", source.as_uri()),
+                patch("replenishment.prepare.ZIP_SHA256", expected),
+                patch("replenishment.prepare.shutil.which", return_value=None),
+            ):
+                fetch(dest)
+                self.assertEqual(dest.read_bytes(), b"good archive")
+                source.write_bytes(b"wrong source")
+                fetch(dest)  # Valid cache avoids the network.
+                dest.write_bytes(b"old cache")
+                with self.assertRaises(ValueError):
+                    fetch(dest)
+                self.assertEqual(dest.read_bytes(), b"old cache")
+
     def test_disjoint_filtering_and_complete_weeks(self):
         def sale(
             day,

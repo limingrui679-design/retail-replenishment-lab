@@ -119,6 +119,11 @@ class HistoricalDistribution:
         return out
 
 
+def recent_target(units, origin):
+    """Two weeks times mean sales in the four most recent weeks, half units rounded up."""
+    return (sum(units[origin - 4 : origin]) + 1) // 2
+
+
 def loss(actual, order, target):
     shortage = max(actual - order, 0)
     excess = max(order - actual, 0)
@@ -178,8 +183,7 @@ def evaluate(weeks, panel, excluded_weeks=()):
         for sku in cohort:
             units = panel[sku]
             actual = sum(units[t : t + HORIZON])
-            # Two weeks times the last four weeks' mean, half units rounded up.
-            trailing = (sum(units[t - 4 : t]) + 1) // 2
+            trailing = recent_target(units, t)
             quantiles = historical.quantiles(sku, needed)
             for q in TARGETS:
                 orders = (0, trailing, quantiles[q, 0], quantiles[q, selected[q]])

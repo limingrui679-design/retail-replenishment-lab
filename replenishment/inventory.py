@@ -8,7 +8,15 @@ import io
 from bisect import bisect_right
 from pathlib import Path
 
-from .backtest import ROOT, TARGETS, TRAIN, frozen_cohort, origins, read_panel
+from .backtest import (
+    ROOT,
+    TARGETS,
+    TRAIN,
+    frozen_cohort,
+    origins,
+    read_panel,
+    recent_target,
+)
 
 
 def proportional(needs, cap):
@@ -66,7 +74,7 @@ def table(rows):
     return stream.getvalue()
 
 
-def replay(weeks, panel, cap_percent=100):
+def replay(weeks, panel, cap_percent=100, *, record_ledger=True):
     cohort = frozen_cohort(panel)
     if not cohort:
         raise ValueError("No eligible products")
@@ -74,7 +82,7 @@ def replay(weeks, panel, cap_percent=100):
     if cap_percent < 0:
         raise ValueError("Purchase allowance must be nonnegative")
     cap = base_cap * cap_percent // 100
-    policies = ("uncapped", "proportional", "marginal")
+    policies = ("uncapped", "proportional", "marginal", "trailing_proportional")
     rows = []
     summaries = []
     ledger = io.StringIO()
@@ -105,38 +113,41 @@ def replay(weeks, panel, cap_percent=100):
                 for s in cohort
             }
             k = (target * (i - 1) + 99) // 100 - 1
-            targets = {s: samples[s][k] for s in cohort}
+            quantiles = {s: samples[s][k] for s in cohort}
+            recent = {s: recent_target(panel[s], i) for s in cohort}
             for policy in policies:
+                targets = recent if policy == "trailing_proportional" else quantiles
                 opening = stock[policy]
                 needs = {s: max(0, targets[s] - opening[s]) for s in cohort}
                 if policy == "marginal":
                     orders = marginal_orders(samples, opening, needs, cap)
                     certify(samples, opening, needs, orders, cap)
-                elif policy == "proportional":
-                    orders = proportional(needs, cap)
-                else:
+                elif policy == "uncapped":
                     orders = needs
+                else:
+                    orders = proportional(needs, cap)
                 opening_total = sum(opening.values())
                 filled = lost = 0
                 for sku in cohort:
                     available = opening[sku] + orders[sku]
                     actual = sum(panel[sku][i : i + 2])
                     sales = min(available, actual)
-                    entries.writerow(
-                        (
-                            weeks[i].isoformat(),
-                            target,
-                            policy,
-                            sku,
-                            opening[sku],
-                            targets[sku],
-                            orders[sku],
-                            actual,
-                            sales,
-                            available - sales,
-                            actual - sales,
+                    if record_ledger:
+                        entries.writerow(
+                            (
+                                weeks[i].isoformat(),
+                                target,
+                                policy,
+                                sku,
+                                opening[sku],
+                                targets[sku],
+                                orders[sku],
+                                actual,
+                                sales,
+                                available - sales,
+                                actual - sales,
+                            )
                         )
-                    )
                     filled += sales
                     lost += actual - sales
                     opening[sku] = available - sales
@@ -179,17 +190,23 @@ def replay(weeks, panel, cap_percent=100):
                     else "",
                 )
             )
-    return {
+    outputs = {
         "stock-path.csv": table(rows),
         "stock-summary.csv": table(summaries),
-        "stock-ledger.csv.gz": ledger.getvalue(),
     }
+    if record_ledger:
+        outputs["stock-ledger.csv.gz"] = ledger.getvalue()
+    return outputs
 
 
 def capacity_sensitivity(weeks, panel, primary):
     rows = []
     for percent in (50, 75, 100, 125, 150, 200):
-        run = primary if percent == 100 else replay(weeks, panel, cap_percent=percent)
+        run = (
+            primary
+            if percent == 100
+            else replay(weeks, panel, cap_percent=percent, record_ledger=False)
+        )
         paths = csv.DictReader(io.StringIO(run["stock-path.csv"]))
         unit_cap = next(row["unit_cap"] for row in paths if row["unit_cap"])
         for row in csv.DictReader(io.StringIO(run["stock-summary.csv"])):
