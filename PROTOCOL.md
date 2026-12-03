@@ -14,3 +14,7 @@ The source snapshot, all evaluated periods, negative results and simple baseline
 ## Follow-up sensitivity checks
 
 After inspecting the source calendar, remove the two historical windows touching the all-source empty week of 27 December 2010, keep the original cohort and test dates, and repeat all weight selection on calibration periods. A separate purchasing sensitivity scales the primary cap to 50%, 75%, 125%, 150% and 200%, rounded down to whole units. All original settings and results remain in the primary comparison.
+
+## Operational comparison added in the portfolio review
+
+Apply the existing trailing-four-week mean to the purchasing experiment as a practical baseline. Use proportional allocation, identical opening conditions and the same six purchase allowances. This follow-up tests whether a simple rule that tracks recent demand is competitive after inventory carries forward. No rule parameters are refit using the evaluation weeks. For context, compute the maximum cumulative excess of recorded demand over purchasing capacity at any date. Every feasible policy must leave at least that many units of sales unfilled. When demand exceeds the cap in every period, a planner with perfect foresight can attain that bound with zero holding cost by purchasing exactly the right products each period.
