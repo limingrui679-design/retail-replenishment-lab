@@ -1,0 +1,9 @@
+target,method,decisions,primary_pool_weight,gap_pool_weight,primary_weighted_loss,gap_weighted_loss,loss_change,gap_short_units,gap_excess_units
+0.80,zero,8672,,,1154320,1154320,0,288580,0
+0.80,trailing_mean,8672,,,553029,553029,0,118520,78949
+0.80,item_quantile,8672,,,772497,761725,-10772,170903,78113
+0.80,pooled_quantile,8672,0.25,0.00,764393,761725,-2668,170903,78113
+0.95,zero,8672,,,5483020,5483020,0,288580,0
+0.95,trailing_mean,8672,,,2330829,2330829,0,118520,78949
+0.95,item_quantile,8672,,,1881616,1850398,-31218,77249,382667
+0.95,pooled_quantile,8672,0.50,0.50,1889629,1856441,-33188,78389,367050

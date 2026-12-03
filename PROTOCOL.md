@@ -10,3 +10,7 @@ A planner reviews products every two weeks. Recorded positive UK sales supply th
 6. Use item-only targets for all purchasing policies. Compare unconstrained top-up, proportional allocation by requested top-up (largest remainders, SKU breaks ties), and highest expected marginal shortage cost saved per unit. Limit both capped rules to identical available units and per-item top-ups at their respective stock levels. Solve a one-period planning objective at every review. Compare simulated multi-period costs on later observed sales. Unit capacity is a deliberate simplification of physical procurement.
 
 The source snapshot, all evaluated periods, negative results and simple baselines are retained.
+
+## Follow-up sensitivity checks
+
+After inspecting the source calendar, remove the two historical windows touching the all-source empty week of 27 December 2010, keep the original cohort and test dates, and repeat all weight selection on calibration periods. A separate purchasing sensitivity scales the primary cap to 50%, 75%, 125%, 150% and 200%, rounded down to whole units. All original settings and results remain in the primary comparison.
