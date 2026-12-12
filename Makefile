@@ -8,3 +8,5 @@ verify:
 	$(PYTHON) -m replenishment.inventory
 	$(PYTHON) -m replenishment.verify
 	$(PYTHON) -m replenishment.stock_audit
+	$(PYTHON) -m replenishment.lead_time
+	$(PYTHON) -m replenishment.lead_audit
