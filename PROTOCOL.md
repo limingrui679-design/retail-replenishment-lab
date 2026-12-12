@@ -18,3 +18,14 @@ After inspecting the source calendar, remove the two historical windows touching
 ## Operational comparison added in the portfolio review
 
 Apply the existing trailing-four-week mean to the purchasing experiment as a practical baseline. Use proportional allocation, identical opening conditions and the same six purchase allowances. This follow-up tests whether a simple rule that tracks recent demand is competitive after inventory carries forward. No rule parameters are refit using the evaluation weeks. For context, compute the maximum cumulative excess of recorded demand over purchasing capacity at any date. Every feasible policy must leave at least that many units of sales unfilled. When demand exceeds the cap in every period, a planner with perfect foresight can attain that bound with zero holding cost by purchasing exactly the right products each period.
+
+## What happens when a purchase takes weeks to arrive?
+
+Fix this comparison before scoring. A buyer reviews stock every two weeks and orders against a unit cap. Lead times of zero, two and four weeks are scenarios; invoices provide actual recorded sales and dates. Evaluate 50%, 100% and 150% of the original unit allowance at shortage penalties of 4 and 19. For each combination compare four plans:
+
+* Recent sales projected across the review interval plus lead time, allocated proportionally.
+* Historical two-week quantiles, allocated proportionally while tracking orders in transit.
+* Historical quantiles over the review interval plus lead time, allocated proportionally.
+* The same lead-adjusted quantiles with empirical marginal allocation.
+
+All rules track the position in each SKU (available stock plus outstanding purchases). Receipts arrive before that period's demand. For each lead/cap combination, start empty at week 24 and use the same recent-sales plan for six warm-up reviews, including its in-transit orders. Fork each rule from precisely this state at week 36. Measure only the final eight periods and report purchased units, receipts, fill, ending stock, terminal pipeline and cumulative shortage-plus-holding cost. Period-end holding is charged on on-hand units. The final purchase can arrive beyond observation and its quantity is disclosed. Compare within the same lead, allowance and penalty. No tuning on the evaluation weeks.
