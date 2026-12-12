@@ -1,19 +1,154 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare purchasing rules for 1,084 products using recorded UK retail sales and simulated supplier lead times.">
-<title>Retail Replenishment Lab · Purchase planner</title><link rel="stylesheet" href="style.css"></head>
-<body><a href="#planner" class="skip">Skip to planner</a><header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Retail Replenishment Lab</a><a class="repo" href="https://github.com/limingrui679-design/retail-replenishment-lab">GitHub ↗</a></header>
-<main><section class="mast"><div class="intro"><p class="kicker">Purchasing &amp; inventory</p><h1>What should we order next?</h1><p class="deck">Replay eight buying decisions across 1,084 products. Change the supplier delay or purchase allowance to see which orders meet demand.</p></div>
-<div class="overview"><p class="kicker">Recorded sales <span>Units / fortnight</span></p><p class="big">288,580</p><div id="spark" aria-label="Recorded sales by fortnight"></div><div class="range"><span>Aug 2011</span><span>Nov 2011</span></div></div></section>
-<section id="planner" aria-labelledby="planner-title"><div class="section-title"><h2 id="planner-title">Purchase planner</h2><span>UCI Online Retail · UK</span></div>
-<div class="controls">
-<label>Supplier lead time<select id="lead"><option value="0">Immediate</option><option value="2" selected>2 weeks</option><option value="4">4 weeks</option></select></label>
-<label>Purchase allowance<select id="cap"><option value="50">50% of base</option><option value="100" selected>100% of base</option><option value="150">150% of base</option></select></label>
-<label>Shortage : holding cost<select id="penalty"><option value="4">4 to 1</option><option value="19" selected>19 to 1</option></select></label>
-<label>Buying rule<select id="rule"><option value="recent">Recent sales</option><option value="two_week">Two-week quantile</option><option value="protected">Lead-adjusted quantile</option><option value="marginal">Marginal allocation</option></select></label>
-</div>
-<div class="metrics" aria-live="polite"><div><p>Filled from stock</p><strong id="filled">—</strong><small id="fillNote"></small></div><div><p>Ending on hand</p><strong id="ending">—</strong><small>units after the final review</small></div><div><p>Still on order</p><strong id="pipeline">—</strong><small>units arriving after the replay</small></div></div>
-<div class="plots"><article><h3>Demand and fulfilment</h3><p>Units per two-week review</p><div class="legend"><span class="navy"></span>Filled <span class="grey"></span>Unfilled</div><div id="sequence"></div></article><article><h3>Cost by buying rule</h3><p>Shortage and holding penalties across eight reviews</p><div id="ranking"></div></article></div>
-<details><summary>Inspect the order ledger</summary><div class="table-wrap"><table><caption>Stock flows for the selected rule, in units</caption><thead><tr><th>Review</th><th>Opening</th><th>Purchased</th><th>Received</th><th>Filled</th><th>Unfilled</th><th>Ending</th><th>In transit</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
-</section><footer><p>Invoice sales supply the observed quantities. Supplier delays, unit caps and penalties are model assumptions. Each policy starts from the same six-review warm-up within its scenario.</p><nav><a href="results/lead-periods.csv">Period data ↓</a><a href="https://github.com/limingrui679-design/retail-replenishment-lab/blob/main/PROTOCOL.md">Evaluation design ↗</a><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Data source ↗</a></nav></footer><p id="status" role="status"></p></main>
-<script src="app.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare purchasing rules for 1,084 products using recorded UK retail sales and simulated supplier lead times."
+    />
+    <title>Retail Replenishment Lab · Purchase planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#planner" class="skip">Skip to planner</a>
+    <header>
+      <a class="brand" href="./"
+        ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+        >Retail Replenishment Lab</a
+      ><a
+        class="repo"
+        href="https://github.com/limingrui679-design/retail-replenishment-lab"
+        >GitHub ↗</a
+      >
+    </header>
+    <main>
+      <section class="mast">
+        <div class="intro">
+          <p class="kicker">Purchasing &amp; inventory</p>
+          <h1>What should we order next?</h1>
+          <p class="deck">
+            Replay eight buying decisions across 1,084 products. Change the
+            supplier delay or purchase allowance to see which orders meet
+            demand.
+          </p>
+        </div>
+        <div class="overview">
+          <p class="kicker">Recorded sales <span>Units / fortnight</span></p>
+          <p class="big">288,580</p>
+          <div id="spark" aria-label="Recorded sales by fortnight"></div>
+          <div class="range"><span>Aug 2011</span><span>Nov 2011</span></div>
+        </div>
+      </section>
+      <section id="planner" aria-labelledby="planner-title">
+        <div class="section-title">
+          <h2 id="planner-title">Purchase planner</h2>
+          <span>UCI Online Retail · UK</span>
+        </div>
+        <div class="controls">
+          <label
+            >Supplier lead time<select id="lead">
+              <option value="0">Immediate</option>
+              <option value="2" selected>2 weeks</option>
+              <option value="4">4 weeks</option>
+            </select></label
+          >
+          <label
+            >Purchase allowance<select id="cap">
+              <option value="50">50% of base</option>
+              <option value="100" selected>100% of base</option>
+              <option value="150">150% of base</option>
+            </select></label
+          >
+          <label
+            >Shortage : holding cost<select id="penalty">
+              <option value="4">4 to 1</option>
+              <option value="19" selected>19 to 1</option>
+            </select></label
+          >
+          <label
+            >Buying rule<select id="rule">
+              <option value="recent">Recent sales</option>
+              <option value="two_week">Two-week quantile</option>
+              <option value="protected">Lead-adjusted quantile</option>
+              <option value="marginal">Marginal allocation</option>
+            </select></label
+          >
+        </div>
+        <div class="metrics" aria-live="polite">
+          <div>
+            <p>Filled from stock</p>
+            <strong id="filled">—</strong><small id="fillNote"></small>
+          </div>
+          <div>
+            <p>Ending on hand</p>
+            <strong id="ending">—</strong
+            ><small>units after the final review</small>
+          </div>
+          <div>
+            <p>Still on order</p>
+            <strong id="pipeline">—</strong
+            ><small>units arriving after the replay</small>
+          </div>
+        </div>
+        <div class="plots">
+          <article>
+            <h3>Demand and fulfilment</h3>
+            <p>Units per two-week review</p>
+            <div class="legend">
+              <span class="navy"></span>Filled
+              <span class="grey"></span>Unfilled
+            </div>
+            <div id="sequence"></div>
+          </article>
+          <article>
+            <h3>Cost by buying rule</h3>
+            <p>Shortage and holding penalties across eight reviews</p>
+            <div id="ranking"></div>
+          </article>
+        </div>
+        <details>
+          <summary>Inspect the order ledger</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                Stock flows for the selected rule, in units
+              </caption>
+              <thead>
+                <tr>
+                  <th>Review</th>
+                  <th>Opening</th>
+                  <th>Purchased</th>
+                  <th>Received</th>
+                  <th>Filled</th>
+                  <th>Unfilled</th>
+                  <th>Ending</th>
+                  <th>In transit</th>
+                </tr>
+              </thead>
+              <tbody id="ledger"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <footer>
+        <p>
+          Invoice sales supply the observed quantities. Supplier delays, unit
+          caps and penalties are model assumptions. Each policy starts from the
+          same six-review warm-up within its scenario.
+        </p>
+        <nav>
+          <a href="results/lead-periods.csv">Period data ↓</a
+          ><a
+            href="https://github.com/limingrui679-design/retail-replenishment-lab/blob/main/PROTOCOL.md"
+            >Evaluation design ↗</a
+          ><a href="https://archive.ics.uci.edu/dataset/352/online+retail"
+            >Data source ↗</a
+          >
+        </nav>
+      </footer>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
