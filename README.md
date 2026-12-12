@@ -1,5 +1,18 @@
 # Retail Replenishment Lab
 
+**[Live Demo · Purchase desk](https://retail-replenishment.limingrui2.chatgpt.site/#buy)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/retail-replenishment-lab/actions/workflows/product.yml)
+
+Build a purchase order under a fixed unit cap. Follow receipts, stockouts and unfilled demand into the cost ledger.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Retail Replenishment Lab · Purchase desk on desktop](product/screens/desktop.png)](https://retail-replenishment.limingrui2.chatgpt.site/#buy)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 When purchase capacity is tight and stock takes two weeks to arrive, which items should the buyer replenish? This lab replays recorded UK sales for **1,084 intermittently selling products** and follows each buying rule's stock on hand and in transit. [Open the interactive purchase planner →](https://limingrui679-design.github.io/retail-replenishment-lab/)
 
 [![Filled units under the primary two-week lead-time scenario. Recent sales 101,078, marginal allocation 96,985, two-week quantile 90,068 and lead-adjusted quantile 86,478.](results/lead-allocation.png)](https://limingrui679-design.github.io/retail-replenishment-lab/)
