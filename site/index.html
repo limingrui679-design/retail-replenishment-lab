@@ -9,7 +9,8 @@
     />
     <title>Retail Replenishment Lab · Purchase planner</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="decision-audit.css" />
+</head>
   <body>
     <a href="#planner" class="skip">Skip to planner</a>
     <header>
@@ -40,7 +41,9 @@
           <div class="range"><span>Aug 2011</span><span>Nov 2011</span></div>
         </div>
       </section>
-      <section id="planner" aria-labelledby="planner-title">
+      <nav class="audit-jump" aria-label="Choose a question"><a href="#existing-comparison">Compare the scenarios</a><a href="#decision-audit">Test an ordering-rule handover ↓</a></nav>
+<div id="existing-comparison"></div>
+<section id="planner" aria-labelledby="planner-title">
         <div class="section-title">
           <h2 id="planner-title">Purchase planner</h2>
           <span>UCI Online Retail · UK</span>
@@ -148,7 +151,22 @@
         </nav>
       </footer>
       <p id="status" role="status"></p>
-    </main>
+    <section id="decision-audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">Would you put the winning rule into service?</h2>
+      <p>Choose the lowest-cost rule using four completed reviews. At the handover all four rules inherit the stock and outstanding orders from the same recent-sales policy. Score the following four reviews on observed UK retail demand. Cost counts the shortage penalty times lost units, plus ending stock at each review.</p>
+      <div class="audit-filters"><label>Lead time<select data-audit-filter></select></label><label>Purchase allowance<select data-audit-filter></select></label><label>Shortage penalty<select data-audit-filter></select></label></div>
+      <h3 data-audit-live aria-live="polite">0wk / 150% / 19:1</h3>
+      <p data-audit-interpretation></p>
+      <div class="audit-detail"><div><p>weighted cost units · lower is better</p><div data-audit-chart></div></div><dl></dl></div>
+      <nav class="audit-links" aria-label="Evidence for this comparison">
+        <a href="decision-audit.csv">All 18 results (CSV)</a>
+        <a href="https://github.com/limingrui679-design/retail-replenishment-lab/blob/main/data/weekly.csv.gz">Underlying weekly sales</a>
+        <a href="https://github.com/limingrui679-design/retail-replenishment-lab/blob/main/replenishment/policy_transfer.py">Reproduce the calculation</a>
+      </nav>
+      <script type="application/json">{"default": "0wk / 150% / 19:1", "bars": ["incumbent_cost|Keep recent-sales rule", "selected_cost|Deploy selected rule", "hindsight_cost|Best after observing demand"], "record": ["selected|Selected from early reviews", "hindsight_rule|Best over later reviews", "regret|Cost above later best", "start|Handover date", "opening_units|Opening stock (units)", "open_orders|Already on order (units)"]}</script>
+    </section>
+</main>
     <script src="app.js" defer></script>
-  </body>
+  <script src="decision-audit.js" defer></script>
+</body>
 </html>

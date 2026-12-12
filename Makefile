@@ -10,3 +10,4 @@ verify:
 	$(PYTHON) -m replenishment.stock_audit
 	$(PYTHON) -m replenishment.lead_time
 	$(PYTHON) -m replenishment.lead_audit
+	$(PYTHON) -m replenishment.policy_transfer | diff - site/decision-audit.csv

@@ -14,6 +14,10 @@ At a two-week supplier lead time, a **12,252-unit allowance** per review and a *
 | Allocation under scarcity | Global marginal value versus proportional rationing across six purchasing allowances with immediate supply. | [Original capacity experiment](INVENTORY.md#allocating-the-purchase-allowance) |
 | Forecast quality | Historical and pooled quantiles, recent four-week sales and zero orders. Six calibration periods precede eight evaluation periods. | [Forecast comparisons](INVENTORY.md#choosing-a-stock-target) |
 
+## Would you put the winning rule into service?
+
+In the 18 held-out handovers, early selection improved on recent sales twice, tied it fourteen times and lost twice. With immediate receipts, a 150% allowance and 19:1 shortage cost, it selected marginal allocation and incurred 63,318 more cost units over the final four reviews. [Inspect the comparison](https://limingrui679-design.github.io/retail-replenishment-lab/#decision-audit) · [Reproduce](replenishment/policy_transfer.py)
+
 ## Follow a purchase
 
 Every two weeks, due shipments enter stock. The buyer sees recorded sales through the previous week and computes each SKU's target, subtracting on-hand and in-transit units. Orders compete for one shared allowance. The replay then reveals sales, fulfils what it can and carries remaining stock into the next review. The eight evaluated reviews follow six common warm-up reviews. The allowance comes from the first 24 weeks of sales.
