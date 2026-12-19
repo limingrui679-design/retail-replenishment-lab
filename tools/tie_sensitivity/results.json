@@ -1,0 +1,1030 @@
+{
+  "uncompressed_sha256": "b9fa618934afbd11039ddeabb9f721b19a3c876aec637df514791ef744550f35",
+  "bounds": "Tie recipients may vary independently by review and rule.",
+  "reviews": 11,
+  "rows": 12475,
+  "excess_sales": 175,
+  "fixed": {
+    "units": 6717,
+    "fills": {
+      "sales": {
+        "original": 116,
+        "min": 116,
+        "max": 117
+      },
+      "rounded": {
+        "original": 118,
+        "min": 117,
+        "max": 119
+      },
+      "fractional": {
+        "original": 130,
+        "min": 130,
+        "max": 131
+      }
+    },
+    "minus_sales": {
+      "rounded": {
+        "original": 2,
+        "min": 0,
+        "max": 3
+      },
+      "fractional": {
+        "original": 14,
+        "min": 13,
+        "max": 15
+      }
+    }
+  },
+  "capped": {
+    "units": 2559,
+    "fills": {
+      "sales": {
+        "original": 111,
+        "min": 111,
+        "max": 111
+      },
+      "rounded": {
+        "original": 111,
+        "min": 109,
+        "max": 111
+      },
+      "fractional": {
+        "original": 97,
+        "min": 93,
+        "max": 110
+      }
+    },
+    "minus_sales": {
+      "rounded": {
+        "original": 0,
+        "min": -2,
+        "max": 0
+      },
+      "fractional": {
+        "original": -14,
+        "min": -18,
+        "max": -1
+      }
+    }
+  },
+  "by_review": [
+    {
+      "start": "2025-11-16",
+      "rows": 1638,
+      "excess_sales": 25,
+      "fixed": {
+        "units": 853,
+        "fills": {
+          "sales": {
+            "original": 14,
+            "min": 14,
+            "max": 14,
+            "tied_items": 98,
+            "seats": 82,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 15,
+            "min": 15,
+            "max": 15,
+            "tied_items": 97,
+            "seats": 20,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 19,
+            "min": 19,
+            "max": 19,
+            "tied_items": 99,
+            "seats": 85,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fractional": {
+            "original": 5,
+            "min": 5,
+            "max": 5
+          }
+        }
+      },
+      "capped": {
+        "units": 232,
+        "fills": {
+          "sales": {
+            "original": 14,
+            "min": 14,
+            "max": 14,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 14,
+            "min": 13,
+            "max": 14,
+            "tied_items": 38,
+            "seats": 36,
+            "useful_items": 1
+          },
+          "fractional": {
+            "original": 10,
+            "min": 9,
+            "max": 12,
+            "tied_items": 99,
+            "seats": 54,
+            "useful_items": 3
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": -1,
+            "max": 0
+          },
+          "fractional": {
+            "original": -4,
+            "min": -5,
+            "max": -2
+          }
+        }
+      }
+    },
+    {
+      "start": "2025-11-30",
+      "rows": 1627,
+      "excess_sales": 27,
+      "fixed": {
+        "units": 849,
+        "fills": {
+          "sales": {
+            "original": 21,
+            "min": 21,
+            "max": 21,
+            "tied_items": 80,
+            "seats": 56,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 21,
+            "min": 21,
+            "max": 21,
+            "tied_items": 3,
+            "seats": 1,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 25,
+            "min": 25,
+            "max": 25,
+            "tied_items": 87,
+            "seats": 62,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 4,
+            "min": 4,
+            "max": 4
+          }
+        }
+      },
+      "capped": {
+        "units": 235,
+        "fills": {
+          "sales": {
+            "original": 21,
+            "min": 21,
+            "max": 21,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 21,
+            "min": 21,
+            "max": 21,
+            "tied_items": 13,
+            "seats": 6,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 18,
+            "min": 17,
+            "max": 21,
+            "tied_items": 87,
+            "seats": 41,
+            "useful_items": 4
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": -3,
+            "min": -4,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2025-12-14",
+      "rows": 1616,
+      "excess_sales": 28,
+      "fixed": {
+        "units": 843,
+        "fills": {
+          "sales": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 27,
+            "seats": 14,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 72,
+            "seats": 19,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 18,
+            "min": 18,
+            "max": 18,
+            "tied_items": 91,
+            "seats": 43,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 2,
+            "min": 2,
+            "max": 2
+          }
+        }
+      },
+      "capped": {
+        "units": 220,
+        "fills": {
+          "sales": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 11,
+            "min": 10,
+            "max": 16,
+            "tied_items": 91,
+            "seats": 31,
+            "useful_items": 6
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": -5,
+            "min": -6,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2025-12-28",
+      "rows": 1535,
+      "excess_sales": 20,
+      "fixed": {
+        "units": 801,
+        "fills": {
+          "sales": {
+            "original": 16,
+            "min": 16,
+            "max": 17,
+            "tied_items": 112,
+            "seats": 5,
+            "useful_items": 1
+          },
+          "rounded": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 2,
+            "seats": 1,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 17,
+            "min": 17,
+            "max": 17,
+            "tied_items": 148,
+            "seats": 46,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": -1,
+            "max": 0
+          },
+          "fractional": {
+            "original": 1,
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
+      "capped": {
+        "units": 599,
+        "fills": {
+          "sales": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 16,
+            "min": 16,
+            "max": 16,
+            "tied_items": 25,
+            "seats": 20,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 17,
+            "min": 17,
+            "max": 17,
+            "tied_items": 77,
+            "seats": 36,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-01-11",
+      "rows": 943,
+      "excess_sales": 2,
+      "fixed": {
+        "units": 517,
+        "fills": {
+          "sales": {
+            "original": 1,
+            "min": 1,
+            "max": 1,
+            "tied_items": 11,
+            "seats": 2,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 2,
+            "min": 2,
+            "max": 2,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 2,
+            "min": 2,
+            "max": 2,
+            "tied_items": 2,
+            "seats": 1,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "capped": {
+        "units": 247,
+        "fills": {
+          "sales": {
+            "original": 1,
+            "min": 1,
+            "max": 1,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 2,
+            "min": 2,
+            "max": 2,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-01-25",
+      "rows": 911,
+      "excess_sales": 7,
+      "fixed": {
+        "units": 497,
+        "fills": {
+          "sales": {
+            "original": 6,
+            "min": 6,
+            "max": 6,
+            "tied_items": 14,
+            "seats": 2,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 6,
+            "min": 6,
+            "max": 6,
+            "tied_items": 24,
+            "seats": 23,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 6,
+            "min": 6,
+            "max": 6,
+            "tied_items": 23,
+            "seats": 22,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "capped": {
+        "units": 70,
+        "fills": {
+          "sales": {
+            "original": 4,
+            "min": 4,
+            "max": 4,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 4,
+            "min": 4,
+            "max": 4,
+            "tied_items": 4,
+            "seats": 1,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 4,
+            "min": 4,
+            "max": 4,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-02-08",
+      "rows": 876,
+      "excess_sales": 2,
+      "fixed": {
+        "units": 488,
+        "fills": {
+          "sales": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 8,
+            "seats": 5,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "capped": {
+        "units": 55,
+        "fills": {
+          "sales": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-02-22",
+      "rows": 867,
+      "excess_sales": 15,
+      "fixed": {
+        "units": 484,
+        "fills": {
+          "sales": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 6,
+            "min": 6,
+            "max": 6,
+            "tied_items": 39,
+            "seats": 8,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 6,
+            "min": 6,
+            "max": 6,
+            "tied_items": 27,
+            "seats": 14,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "capped": {
+        "units": 95,
+        "fills": {
+          "sales": {
+            "original": 4,
+            "min": 4,
+            "max": 4,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 11,
+            "seats": 6,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-03-08",
+      "rows": 798,
+      "excess_sales": 31,
+      "fixed": {
+        "units": 443,
+        "fills": {
+          "sales": {
+            "original": 21,
+            "min": 21,
+            "max": 21,
+            "tied_items": 15,
+            "seats": 3,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 21,
+            "min": 20,
+            "max": 21,
+            "tied_items": 62,
+            "seats": 35,
+            "useful_items": 1
+          },
+          "fractional": {
+            "original": 22,
+            "min": 22,
+            "max": 22,
+            "tied_items": 15,
+            "seats": 6,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": -1,
+            "max": 0
+          },
+          "fractional": {
+            "original": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "capped": {
+        "units": 234,
+        "fills": {
+          "sales": {
+            "original": 20,
+            "min": 20,
+            "max": 20,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 18,
+            "min": 17,
+            "max": 18,
+            "tied_items": 29,
+            "seats": 22,
+            "useful_items": 1
+          },
+          "fractional": {
+            "original": 19,
+            "min": 19,
+            "max": 19,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": -2,
+            "min": -3,
+            "max": -2
+          },
+          "fractional": {
+            "original": -1,
+            "min": -1,
+            "max": -1
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-03-22",
+      "rows": 774,
+      "excess_sales": 12,
+      "fixed": {
+        "units": 434,
+        "fills": {
+          "sales": {
+            "original": 11,
+            "min": 11,
+            "max": 11,
+            "tied_items": 25,
+            "seats": 17,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 10,
+            "min": 10,
+            "max": 11,
+            "tied_items": 51,
+            "seats": 43,
+            "useful_items": 1
+          },
+          "fractional": {
+            "original": 10,
+            "min": 10,
+            "max": 10,
+            "tied_items": 17,
+            "seats": 13,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": -1,
+            "min": -1,
+            "max": 0
+          },
+          "fractional": {
+            "original": -1,
+            "min": -1,
+            "max": -1
+          }
+        }
+      },
+      "capped": {
+        "units": 197,
+        "fills": {
+          "sales": {
+            "original": 10,
+            "min": 10,
+            "max": 10,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 10,
+            "min": 10,
+            "max": 10,
+            "tied_items": 7,
+            "seats": 4,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 7,
+            "min": 6,
+            "max": 10,
+            "tied_items": 48,
+            "seats": 23,
+            "useful_items": 4
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": -3,
+            "min": -4,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-04-05",
+      "rows": 890,
+      "excess_sales": 6,
+      "fixed": {
+        "units": 508,
+        "fills": {
+          "sales": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 60,
+            "seats": 2,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 20,
+            "seats": 1,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 5,
+            "min": 5,
+            "max": 6,
+            "tied_items": 29,
+            "seats": 7,
+            "useful_items": 1
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
+      "capped": {
+        "units": 375,
+        "fills": {
+          "sales": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 0,
+            "seats": 0,
+            "useful_items": 0
+          },
+          "rounded": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 21,
+            "seats": 4,
+            "useful_items": 0
+          },
+          "fractional": {
+            "original": 5,
+            "min": 5,
+            "max": 5,
+            "tied_items": 27,
+            "seats": 1,
+            "useful_items": 0
+          }
+        },
+        "minus_sales": {
+          "rounded": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fractional": {
+            "original": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    }
+  ]
+}

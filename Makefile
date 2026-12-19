@@ -3,6 +3,7 @@ PYTHON ?= python3
 .PHONY: verify
 verify:
 	$(PYTHON) -m unittest discover -s tests
+	$(PYTHON) tools/tie_sensitivity/audit.py --check
 	$(PYTHON) -m replenishment.prepare
 	$(PYTHON) -m replenishment.backtest
 	$(PYTHON) -m replenishment.inventory
