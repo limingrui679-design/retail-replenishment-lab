@@ -6,6 +6,8 @@ Build a purchase order under a fixed unit cap. Follow receipts, stockouts and un
 
 [Compare one edit with a full rewrite](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy). Under a purchase ceiling, one unit switch per store and review covered seven more units of recorded sales. Full changes covered seven fewer.
 
+[Try the companion delivery study](https://retail-replenishment.limingrui2.chatgpt.site/?view=allowance#deliver). An Olist replay compares the time added to customer promises with the number of historically late orders covered. This delivery example uses separate data from the store ledger.
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 
