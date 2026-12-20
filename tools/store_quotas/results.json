@@ -1,0 +1,102 @@
+{
+  "capped": {
+    "covered": {
+      "local_floor": 254,
+      "local_sales": 261,
+      "sales": 261,
+      "unlocked_floor": 257
+    },
+    "excess_sales": 563,
+    "exclude_one_review": [
+      -9,
+      -4
+    ],
+    "exclude_one_store": [
+      -8,
+      -3
+    ],
+    "gain": {
+      "reapportion": 0,
+      "release_quotas": 3,
+      "total": -4,
+      "within_store": -7
+    },
+    "items": 132472,
+    "orders": 9154,
+    "store_reviews": 440,
+    "stores_better_even_worse": [
+      7,
+      25,
+      8
+    ],
+    "units_changing_store": 609,
+    "within_store_by_review": [
+      -3,
+      -2,
+      -3,
+      2,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      -1,
+      0
+    ],
+    "within_store_moves": 1553,
+    "within_store_tie_bounds": [
+      -17,
+      -2
+    ]
+  },
+  "fixed": {
+    "covered": {
+      "local_floor": 317,
+      "local_sales": 272,
+      "sales": 272,
+      "unlocked_floor": 321
+    },
+    "excess_sales": 563,
+    "exclude_one_review": [
+      28,
+      45
+    ],
+    "exclude_one_store": [
+      40,
+      45
+    ],
+    "gain": {
+      "reapportion": 0,
+      "release_quotas": 4,
+      "total": 49,
+      "within_store": 45
+    },
+    "items": 132472,
+    "orders": 22688,
+    "store_reviews": 440,
+    "stores_better_even_worse": [
+      22,
+      18,
+      0
+    ],
+    "units_changing_store": 2038,
+    "within_store_by_review": [
+      17,
+      8,
+      9,
+      4,
+      1,
+      0,
+      0,
+      2,
+      3,
+      0,
+      1
+    ],
+    "within_store_moves": 6971,
+    "within_store_tie_bounds": [
+      32,
+      59
+    ]
+  }
+}

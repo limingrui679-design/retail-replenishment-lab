@@ -21,6 +21,10 @@ When purchase capacity is tight and stock takes two weeks to arrive, which items
 
 Across 30,193 store–item pairs, the fractional floor covered 49 extra units of observed sales under a fixed order quantity. With a purchase ceiling it covered four fewer. [Inspect the full screen, the 27,904 sparse pairs and every marginal tie](tools/cohort_transfer/).
 
+## How far should a store revise its order?
+
+Hold store quotas fixed under a purchase ceiling. Switching at most one unit per store and review covered seven more units than the local recent-sales order. Switching the full mix covered seven fewer. A rule using only past reviews gained four. [Compare nine edit limits, tie bounds and dated decisions](tools/store_quotas/).
+
 ## Which purchasing decision matters?
 
 At a two-week supplier lead time, a **12,252-unit allowance** per review and a **19:1** shortage penalty, every rule purchased 98,016 units. Changing the rationing of the same lead-adjusted quantile targets from proportional to marginal allocation filled **10,507 additional units**. A recent-sales target with proportional allocation filled another **4,093**. Expanding the quantile horizon alone lowered fulfilment by 3,590 units relative to the fixed two-week quantile. [All 72 scenarios](results/lead-summary.csv) · [Review-level order ledger](results/lead-periods.csv)
