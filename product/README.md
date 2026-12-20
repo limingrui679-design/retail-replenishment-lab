@@ -6,6 +6,24 @@ Build a purchase order under a fixed unit cap. Follow receipts, stockouts and un
 
 [![Purchase desk · desktop screenshot](screens/desktop.png)](https://retail-replenishment.limingrui2.chatgpt.site/#buy)
 
+## How far should a store revise its order?
+
+[Hold quantities fixed](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders&mode=fixed&cap=8&end=10#buy) · [Use a purchase ceiling](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy) · [Use earlier gains](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders&mode=capped&cap=9&end=10#buy)
+
+Use the cutoff date to see how a conclusion builds across 11 reviews. A full rewrite under fixed quantities covers 45 more units of recorded sales. The first two reviews account for 25 of them. A rule using earlier gains skips the most recent review to allow for reporting. It therefore starts with two unchanged orders and finishes at +20. Under a ceiling the same rule ends at +4, compared with +7 for one edit and −7 for a full rewrite.
+
+The 242 views cross two buying rules, nine fixed caps plus two dated choices, and eleven cutoffs. The tie range varies equally ranked edits with both endpoint orders and chosen caps fixed. Omitting a review changes only the score. Covered sales are measured above recorded opening stock with a reset at each review.
+
+[Stock study and allocation method](https://github.com/limingrui679-design/retail-replenishment-lab/tree/ff6e09ba37bd3746878cb120c1be7cc7fffe9a2d/tools/store_quotas) · [Underlying panel and attribution](https://github.com/limingrui679-design/retail-replenishment-lab/tree/ff6e09ba37bd3746878cb120c1be7cc7fffe9a2d/tools/cohort_transfer) · [Replay code](decisions/check.py)
+
+Derived from Jimmy Smith, [Retail Transactions and Stocks Data, v1](https://data.mendeley.com/datasets/27x8mjm8k4/1), CC BY 4.0. The table and export use aggregated order outcomes with no customer identifiers. Olist records enter the delivery desk separately.
+
+Open **View rows** for the underlying values. **Share view** opens a link with only the study settings. **Export CSV** downloads the visible comparison.
+
+From `product/`, run `python3 decisions/check.py` with Python 3.11+ to verify the public data against the repository. `npm test` runs this check. `npm run test:browser` exercises every setting at mobile and desktop widths, then checks exported rows against the table.
+
+[![Interactive comparison with the starting settings](screens/decisions.png)](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy)
+
 ## Try it
 
 Choose recent sales, instant delivery, a 50% allowance and a shortage penalty of 4. Finish the eight reviews and inspect the first row. Of 20,240 units requested, 6,174 are filled and 14,066 are lost. Closing stock is 4,433 units even with those shortages because the units are tied to specific products.

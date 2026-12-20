@@ -4,6 +4,8 @@
 
 Build a purchase order under a fixed unit cap. Follow receipts, stockouts and unfilled demand into the cost ledger.
 
+[Compare one edit with a full rewrite](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy). Under a purchase ceiling, one unit switch per store and review covered seven more units of recorded sales. Full changes covered seven fewer.
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 
