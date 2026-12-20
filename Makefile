@@ -2,6 +2,7 @@ PYTHON ?= python3
 
 .PHONY: verify
 verify:
+	$(PYTHON) -m tools.cohort_transfer.audit
 	$(PYTHON) -m unittest discover -s tests
 	$(PYTHON) tools/tie_sensitivity/audit.py --check
 	$(PYTHON) -m replenishment.prepare

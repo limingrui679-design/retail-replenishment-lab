@@ -17,6 +17,10 @@ When purchase capacity is tight and stock takes two weeks to arrive, which items
 
 [![Filled units under the primary two-week lead-time scenario. Recent sales 101,078, marginal allocation 96,985, two-week quantile 90,068 and lead-adjusted quantile 86,478.](results/lead-allocation.png)](https://limingrui679-design.github.io/retail-replenishment-lab/)
 
+## How sensitive is the result to the product screen?
+
+Across 30,193 store–item pairs, the fractional floor covered 49 extra units of observed sales under a fixed order quantity. With a purchase ceiling it covered four fewer. [Inspect the full screen, the 27,904 sparse pairs and every marginal tie](tools/cohort_transfer/).
+
 ## Which purchasing decision matters?
 
 At a two-week supplier lead time, a **12,252-unit allowance** per review and a **19:1** shortage penalty, every rule purchased 98,016 units. Changing the rationing of the same lead-adjusted quantile targets from proportional to marginal allocation filled **10,507 additional units**. A recent-sales target with proportional allocation filled another **4,093**. Expanding the quantile horizon alone lowered fulfilment by 3,590 units relative to the fixed two-week quantile. [All 72 scenarios](results/lead-summary.csv) · [Review-level order ledger](results/lead-periods.csv)
